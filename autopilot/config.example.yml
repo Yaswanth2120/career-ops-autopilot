@@ -1,0 +1,45 @@
+# config/autopilot.yml — optional. Copy to config/autopilot.yml and edit.
+# Everything here is yours (user layer, gitignored); defaults apply when absent.
+
+# Fit score weights. Any numbers >= 0; they are normalized to 100.
+weights:
+  skills: 30        # JD skills found in cv.md (required count double)
+  experience: 25    # stated years vs yours, plus CV bullets using the JD's skills
+  projects: 15      # JD skills shown in your Projects section
+  role: 15          # title vs the roles below, in priority order
+  recency: 10       # posting age
+  network: 5        # a saved contact at the company (data/contacts.tsv)
+
+# Priority bands for the 0-100 score.
+thresholds:
+  high: 80          # >= high: high priority
+  review: 65        # >= review: manual review; below: low priority
+
+# Target roles, highest priority first. A title containing one of these
+# scores 100 minus 4 per step down the list. Without this list, the roles in
+# config/profile.yml target_roles.primary come first, then these defaults.
+roles:
+  - AI Engineer
+  - Machine Learning Engineer
+  - Applied AI Engineer
+  - LLM Engineer
+  - Generative AI Engineer
+  - AI Infrastructure Engineer
+  - MLOps Engineer
+  - Python Backend Engineer
+  - Software Engineer
+  - Backend Software Engineer
+
+# GitHub job-list repositories (SimplifyJobs listings.json format) read by
+# `node autopilot/cli.mjs discover github`.
+github_repos:
+  - SimplifyJobs/New-Grad-Positions
+
+# Application materials (full evaluation + tailored CV PDF) for the best
+# high-priority, potentially eligible jobs. Each one runs a headless claude
+# evaluation and CV tailoring on YOUR Claude plan, so it is off by default.
+# With auto: true, every scheduled cycle prepares at most max_per_run new jobs.
+# `node autopilot/cli.mjs prepare <#>` works either way.
+materials:
+  auto: false
+  max_per_run: 2

@@ -1,0 +1,3 @@
+# Files this fork owns (see config/local-paths.example.txt).
+IMPLEMENTATION_PLAN.md
+autopilot/

@@ -316,3 +316,6 @@ web/out/
 # Regenerate with `npm run harvest:buildlist`.
 buildlist-*.yml
 buildlist-*.yml.progress.json
+
+# autopilot fork: track the fork-local path declaration (see config/local-paths.example.txt)
+!config/local-paths.txt
